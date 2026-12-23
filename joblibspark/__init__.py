@@ -28,10 +28,10 @@ def register_spark():
     try:
         from .backend import register # pylint: disable=C0415
         register()
-    except ImportError:
+    except ImportError as exc:
         msg = ("To use the spark.distributed backend you must install "
                "the pyspark and packages.\n\n")
-        raise ImportError(msg)  # pylint: disable=raise-missing-from
+        raise ImportError(msg) from exc
 
 
 __all__ = ['register_spark']
